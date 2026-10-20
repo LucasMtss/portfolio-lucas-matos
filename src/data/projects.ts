@@ -20,6 +20,21 @@ export type Project = {
 /** Projetos em destaque (curadoria manual — demos Vercel + repos fortes). */
 export const projects: Project[] = [
   {
+    id: 'live-games-tiktok',
+    title: "Live Games TikTok",
+    description:
+      'Automação de jogos para live no TikTok.',
+    longDescription:
+      'Projeto front-end em React para automação de jogos para live no TikTok.',
+    image: siteScreenshot('https://livegamestiktok.com.br/'),
+    tags: ['React', 'Next.js', 'Tailwind CSS', 'Python', 'IA'],
+    source: 'both',
+    year: '2026',
+    links: {
+      live: 'https://livegamestiktok.com.br/',
+    },
+  },
+  {
     id: 'site-contabilidade',
     title: "Site Cont'Habilidade",
     description:
