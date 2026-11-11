@@ -30,6 +30,23 @@ const m = (id: string, n: number, alt: string): Shot => ({
 /** Projetos de clientes e produtos próprios, na ordem em que aparecem. */
 export const work: Work[] = [
   {
+    id: 'caimento',
+    name: 'Caimento',
+    descriptor: 'Provador virtual para lojas de roupas',
+    summary:
+      'O cliente escolhe as peças no catálogo da loja, envia uma foto e vê o look no próprio corpo, gerado por IA. Depois chama a loja no WhatsApp.',
+    kind: ['sistema', 'site'],
+    year: '2026',
+    url: 'https://caimento-provador-virtual.vercel.app/',
+    shots: [
+      d('caimento', 1, 'Página inicial do Caimento, com o provador em forma de arco'),
+      m('caimento', 1, 'Caimento no celular'),
+      d('caimento', 2, 'Os três passos do provador: escolher as peças, enviar a foto e ver o look'),
+      m('caimento', 2, 'Catálogo de exemplo do provador no celular'),
+      d('caimento', 3, 'Como a loja monta o provador e os planos do Caimento'),
+    ],
+  },
+  {
     id: 'zupy',
     name: 'Zupy Delivery',
     descriptor: 'Cardápio digital sem mensalidade',
