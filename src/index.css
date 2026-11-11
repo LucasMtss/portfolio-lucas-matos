@@ -14,6 +14,19 @@
   --color-accent-soft: #dbeafe;
   --color-accent-deep: #1d4ed8;
 
+  /* "Dark room" tokens for the public site */
+  --font-serif: 'Newsreader', ui-serif, Georgia, serif;
+  --color-bg: #111111;
+  --color-panel: #1c1c1c;
+  --color-panel-2: #272421;
+  --color-card: #1f1b18;
+  --color-fg: #f2f2f2;
+  --color-soft: #ababab;
+  --color-bronze: #b39782;
+  --color-bronze-deep: #a08672;
+  --color-paper: #e4e3e1;
+  --color-paper-soft: #4a4642;
+
   --animate-float: float 8s ease-in-out infinite;
   --animate-grain: grain 8s steps(10) infinite;
 }
@@ -107,6 +120,52 @@
   }
 }
 
+/* The public site (home + blog) is one dark room. Legacy tokens are remapped
+   here so the blog pages follow without rewriting them; admin keeps the light set. */
+.room {
+  --color-ink: #f2f2f2;
+  --color-ink-muted: #c4c4c4;
+  --color-ink-subtle: #ababab;
+  --color-surface: #111111;
+  --color-surface-elevated: #1c1c1c;
+  --color-line: #272421;
+  --color-accent: #b39782;
+  --color-accent-soft: #272421;
+  --color-accent-deep: #d2bba9;
+  --font-heading: var(--font-serif);
+  --font-body: var(--font-serif);
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  min-height: 100svh;
+}
+
+body:has(.room) {
+  background: #111111;
+}
+
+.room ::selection {
+  background: var(--color-bronze);
+  color: #111111;
+}
+
+.room :focus-visible {
+  outline: 2px solid var(--color-bronze);
+  outline-offset: 3px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@utility font-serif {
+  font-family: var(--font-serif);
+}
+
 @utility font-heading {
   font-family: var(--font-heading);
 }
@@ -196,4 +255,15 @@
     background: transparent;
     padding: 0;
   }
+}
+
+.room .blog-prose pre {
+  background: #1c1c1c;
+  color: #f2f2f2;
+}
+
+/* Newsreader is loaded up to 500; keep legacy semibold text from faux-bolding. */
+.room .font-semibold,
+.room .font-bold {
+  font-weight: 500;
 }

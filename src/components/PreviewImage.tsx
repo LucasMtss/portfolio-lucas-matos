@@ -20,7 +20,7 @@ export function PreviewImage({
   if (exhausted) {
     return (
       <div
-        className="flex h-full w-full items-center justify-center bg-gradient-to-br from-ink via-zinc-800 to-accent-deep px-6"
+        className="flex h-full w-full items-center justify-center bg-panel-2 px-6"
         role="img"
         aria-label={alt}
       >

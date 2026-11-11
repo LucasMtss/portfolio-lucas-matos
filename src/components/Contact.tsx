@@ -1,100 +1,67 @@
-import { ArrowUpRight, Mail, MessageCircle } from 'lucide-react'
-import type { ComponentType, SVGProps } from 'react'
-import { site } from '../data/site'
-import { GithubIcon, LinkedinIcon } from './icons'
-import { Reveal } from './Reveal'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { useRef } from 'react'
+import { waLink, WHATSAPP_DISPLAY } from '../data/site'
 
-type IconComponent = ComponentType<
-  SVGProps<SVGSVGElement> & { size?: number; className?: string }
->
+const ease = [0.22, 1, 0.36, 1] as const
 
 export function Contact() {
+  const ref = useRef<HTMLElement>(null)
+  const reduced = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+  const imgScale = useTransform(scrollYProgress, [0, 1], [reduced ? 1 : 1.12, 1])
+
+  const rise = (delay = 0) => ({
+    initial: reduced ? false : ({ opacity: 0, y: 24 } as const),
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: '-10% 0px' },
+    transition: { duration: 0.6, delay, ease },
+  })
+
   return (
     <section
       id="contato"
-      className="relative scroll-mt-24 border-t border-line bg-ink py-20 text-surface md:py-28"
+      ref={ref}
+      className="relative grid scroll-mt-20 overflow-hidden bg-bg md:min-h-[90svh] md:grid-cols-2"
     >
-      <div
-        className="pointer-events-none absolute inset-0 opacity-40"
-        style={{
-          backgroundImage:
-            'radial-gradient(ellipse 50% 40% at 20% 80%, #2563eb55 0%, transparent 60%), radial-gradient(ellipse 40% 30% at 90% 20%, #3f3f4655 0%, transparent 50%)',
-        }}
-        aria-hidden
-      />
+      <div className="relative h-[70svh] overflow-hidden md:absolute md:inset-y-0 md:left-0 md:h-auto md:w-[58%]">
+        <motion.img
+          src="/img/igreja-de-nossa-senhora-do-rosario-barbacena.jpg"
+          alt="Igreja de Nossa Senhora do Rosário, em Barbacena, iluminada à noite"
+          width={1200}
+          height={1600}
+          loading="lazy"
+          style={{ scale: imgScale }}
+          className="h-full w-full object-cover object-[50%_45%] brightness-[0.85]"
+        />
+      </div>
 
-      <div className="relative mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
-        <Reveal>
-          <p className="mb-3 text-sm font-medium uppercase tracking-[0.18em] text-zinc-400">
-            Contato
-          </p>
-          <h2 className="font-heading max-w-3xl text-3xl font-semibold tracking-tight text-white md:text-5xl">
-            Vamos construir algo com movimento e intenção.
-          </h2>
-          <p className="mt-4 max-w-lg text-base text-zinc-400 md:text-lg">
-            Aberto a freelas, produtos e colaborações. Escreva ou encontre-me
-            nos canais abaixo.
-          </p>
-        </Reveal>
-
-        <Reveal delay={0.12} className="mt-12">
-          <a
-            href={`mailto:${site.email}`}
-            className="group inline-flex cursor-pointer items-center gap-3 font-heading text-2xl font-semibold text-white transition-colors duration-200 hover:text-accent-soft md:text-4xl"
+      <div className="relative flex items-end px-4 pt-12 pb-20 md:col-start-2 md:px-8 md:pb-[14svh]">
+        <div className="max-w-[30rem]">
+          <motion.h2
+            className="font-serif text-[2.5rem] font-light leading-[1] tracking-[-0.04em] text-fg md:text-[clamp(2.75rem,3.6vw,3.5rem)]"
+            {...rise()}
           >
-            {site.email}
-            <ArrowUpRight
-              className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              aria-hidden
-            />
-          </a>
-        </Reveal>
-
-        <Reveal delay={0.2} className="mt-10">
-          <ul className="flex flex-wrap gap-3">
-            <SocialLink href={`mailto:${site.email}`} label="E-mail" icon={Mail} />
-            <SocialLink
-              href={site.social.github}
-              label="GitHub"
-              icon={GithubIcon}
-            />
-            <SocialLink
-              href={site.social.linkedin}
-              label="LinkedIn"
-              icon={LinkedinIcon}
-            />
-            <SocialLink
-              href={site.social.whatsapp}
-              label="WhatsApp"
-              icon={MessageCircle}
-            />
-          </ul>
-        </Reveal>
+            Tem um projeto em mente?
+          </motion.h2>
+          <motion.p className="mt-6 text-[1.0625rem] leading-[1.6] text-fg" {...rise(0.08)}>
+            Conte em duas linhas o que você precisa. Eu respondo pelo WhatsApp
+            com as perguntas certas, um prazo e um orçamento sem compromisso.
+          </motion.p>
+          <motion.div className="mt-8" {...rise(0.16)}>
+            <a
+              href={waLink('Olá, Lucas! Vim pelo seu portfólio e tenho um projeto em mente.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-14 items-center justify-center bg-bronze px-8 text-[1.0625rem] font-medium text-bg transition-[background-color,transform] duration-200 hover:bg-paper active:scale-[0.97] md:inline-flex"
+            >
+              Chamar no WhatsApp
+            </a>
+            <p className="mt-4 text-[1.0625rem] text-soft">
+              WhatsApp <span className="text-fg tabular-nums">{WHATSAPP_DISPLAY}</span>
+            </p>
+          </motion.div>
+        </div>
       </div>
     </section>
-  )
-}
-
-function SocialLink({
-  href,
-  label,
-  icon: Icon,
-}: {
-  href: string
-  label: string
-  icon: IconComponent
-}) {
-  return (
-    <li>
-      <a
-        href={href}
-        target={href.startsWith('mailto:') ? undefined : '_blank'}
-        rel={href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-        className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-zinc-200 transition-colors duration-200 hover:border-white/30 hover:bg-white/10 hover:text-white"
-      >
-        <Icon size={16} aria-hidden />
-        {label}
-      </a>
-    </li>
   )
 }

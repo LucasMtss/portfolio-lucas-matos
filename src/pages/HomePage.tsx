@@ -1,15 +1,17 @@
 import { About } from '../components/About'
 import { Contact } from '../components/Contact'
 import { Hero } from '../components/Hero'
-import { Projects } from '../components/Projects'
-import { RecentProjects } from '../components/RecentProjects'
+import { Process } from '../components/Process'
+import { Services } from '../components/Services'
+import { Work } from '../components/Work'
 
 export function HomePage() {
   return (
     <main>
       <Hero />
-      <RecentProjects />
-      <Projects />
+      <Services />
+      <Work />
+      <Process />
       <About />
       <Contact />
     </main>

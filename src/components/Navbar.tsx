@@ -1,14 +1,14 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
-import { site } from '../data/site'
+import { site, waLink } from '../data/site'
 
-const homeLinks = [
-  { href: '/#recentes', label: 'Recentes' },
-  { href: '/#projetos', label: 'Destaques' },
-  { href: '/#sobre', label: 'Sobre' },
-  { href: '/#contato', label: 'Contato' },
+const sections = [
+  { id: 'servicos', label: 'Serviços' },
+  { id: 'projetos', label: 'Projetos' },
+  { id: 'processo', label: 'Como trabalho' },
+  { id: 'sobre', label: 'Sobre' },
 ]
 
 export function Navbar() {
@@ -17,6 +17,7 @@ export function Navbar() {
   const reduced = useReducedMotion()
   const location = useLocation()
   const isHome = location.pathname === '/'
+  const blogActive = location.pathname.startsWith('/blog')
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -34,73 +35,65 @@ export function Navbar() {
 
   useEffect(() => {
     setOpen(false)
-  }, [location.pathname])
+  }, [location.pathname, location.hash])
 
-  const navLinks = [
-    ...homeLinks,
-    { href: '/blog', label: 'Blog', isRoute: true },
-  ]
+  const href = (id: string) => (isHome ? `#${id}` : `/#${id}`)
+  const linkClass =
+    'py-2 text-[1.0625rem] text-fg underline decoration-transparent decoration-1 underline-offset-[6px] transition-[color,text-decoration-color] duration-200 hover:text-bronze hover:decoration-current'
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-4 md:px-6 lg:px-8">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        scrolled || open || !isHome ? 'bg-bg' : 'bg-transparent'
+      }`}
+    >
       <nav
-        className={`pointer-events-auto mx-auto flex max-w-6xl items-center justify-between rounded-2xl border px-4 py-3 transition-colors duration-300 md:px-5 ${
-          scrolled || open || !isHome
-            ? 'border-line bg-surface-elevated/90 shadow-[0_8px_30px_rgba(9,9,11,0.06)] backdrop-blur-md'
-            : 'border-transparent bg-transparent'
-        }`}
+        className="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-3 md:px-8"
         aria-label="Principal"
       >
         <Link
           to="/"
-          className="font-heading text-lg font-semibold tracking-tight text-ink transition-colors duration-200 hover:text-accent"
+          className="font-serif text-[1.25rem] tracking-[-0.02em] text-fg transition-colors duration-200 hover:text-bronze"
         >
-          {site.shortName}
+          {site.name}
         </Link>
 
-        <ul className="hidden items-center gap-6 md:flex lg:gap-8">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              {'isRoute' in link && link.isRoute ? (
-                <Link
-                  to={link.href}
-                  className={`font-body text-sm font-medium transition-colors duration-200 ${
-                    location.pathname.startsWith('/blog')
-                      ? 'text-ink'
-                      : 'text-ink-muted hover:text-ink'
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ) : (
-                <a
-                  href={link.href}
-                  className="font-body text-sm font-medium text-ink-muted transition-colors duration-200 hover:text-ink"
-                >
-                  {link.label}
-                </a>
-              )}
+        <ul className="hidden items-center gap-7 lg:flex">
+          {sections.map((s) => (
+            <li key={s.id}>
+              <a href={href(s.id)} className={linkClass}>
+                {s.label}
+              </a>
             </li>
           ))}
           <li>
-            <a
-              href={isHome ? '#contato' : '/#contato'}
-              className="inline-flex cursor-pointer items-center rounded-full bg-ink px-4 py-2 text-sm font-medium text-surface transition-colors duration-200 hover:bg-accent"
+            <Link
+              to="/blog"
+              className={`${linkClass} ${blogActive ? 'text-bronze' : ''}`}
             >
-              Fale comigo
-            </a>
+              Blog
+            </Link>
           </li>
         </ul>
 
+        <a
+          href={waLink('Olá, Lucas! Vim pelo seu portfólio e quero um orçamento.')}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hidden bg-bronze px-4 py-2.5 text-[1.0625rem] font-medium text-bg transition-[background-color,transform] duration-200 hover:bg-paper active:scale-[0.97] lg:inline-flex"
+        >
+          Orçamento no WhatsApp
+        </a>
+
         <button
           type="button"
-          className="inline-flex cursor-pointer items-center justify-center rounded-xl p-2 text-ink transition-colors duration-200 hover:bg-line/60 md:hidden"
+          className="inline-flex size-11 cursor-pointer items-center justify-center text-fg transition-colors duration-200 hover:text-bronze lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? 'Fechar menu' : 'Abrir menu'}
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? <X size={22} /> : <Menu size={22} />}
+          {open ? <X size={24} /> : <Menu size={24} />}
         </button>
       </nav>
 
@@ -108,41 +101,46 @@ export function Navbar() {
         {open && (
           <motion.div
             id="mobile-menu"
-            className="pointer-events-auto mx-auto mt-2 max-w-6xl overflow-hidden rounded-2xl border border-line bg-surface-elevated/95 shadow-lg backdrop-blur-md md:hidden"
-            initial={reduced ? false : { opacity: 0, y: -8 }}
+            className="h-[calc(100svh-68px)] overflow-y-auto bg-bg px-4 pb-8 lg:hidden"
+            initial={reduced ? false : { opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={reduced ? undefined : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
+            exit={reduced ? undefined : { opacity: 0, y: -12 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           >
-            <ul className="flex flex-col gap-1 p-3">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  {'isRoute' in link && link.isRoute ? (
-                    <Link
-                      to={link.href}
-                      className="block cursor-pointer rounded-xl px-4 py-3 text-base font-medium text-ink transition-colors duration-200 hover:bg-accent-soft"
-                    >
-                      {link.label}
-                    </Link>
-                  ) : (
-                    <a
-                      href={link.href}
-                      className="block cursor-pointer rounded-xl px-4 py-3 text-base font-medium text-ink transition-colors duration-200 hover:bg-accent-soft"
-                    >
-                      {link.label}
-                    </a>
-                  )}
-                </li>
+            <ul className="flex flex-col pt-6">
+              {sections.map((s, i) => (
+                <motion.li
+                  key={s.id}
+                  initial={reduced ? false : { opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.04 * i + 0.05, duration: 0.35 }}
+                >
+                  <a
+                    href={href(s.id)}
+                    onClick={() => setOpen(false)}
+                    className="block py-3 font-serif text-[2.5rem] font-light leading-tight tracking-[-0.03em] text-fg active:text-bronze"
+                  >
+                    {s.label}
+                  </a>
+                </motion.li>
               ))}
               <li>
-                <a
-                  href={isHome ? '#contato' : '/#contato'}
-                  className="mt-1 block cursor-pointer rounded-xl bg-ink px-4 py-3 text-center text-base font-medium text-surface transition-colors duration-200 hover:bg-accent"
+                <Link
+                  to="/blog"
+                  className="block py-3 font-serif text-[2.5rem] font-light leading-tight tracking-[-0.03em] text-fg active:text-bronze"
                 >
-                  Fale comigo
-                </a>
+                  Blog
+                </Link>
               </li>
             </ul>
+            <a
+              href={waLink('Olá, Lucas! Vim pelo seu portfólio e quero um orçamento.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 flex h-14 items-center justify-center bg-bronze text-lg font-medium text-bg active:scale-[0.98]"
+            >
+              Orçamento no WhatsApp
+            </a>
           </motion.div>
         )}
       </AnimatePresence>
