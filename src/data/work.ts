@@ -30,6 +30,40 @@ const m = (id: string, n: number, alt: string): Shot => ({
 /** Projetos de clientes e produtos próprios, na ordem em que aparecem. */
 export const work: Work[] = [
   {
+    id: 'secretaria',
+    name: 'Secretária no Zap',
+    descriptor: 'Secretária virtual no WhatsApp',
+    summary:
+      'Uma secretária com IA que responde os clientes no WhatsApp do negócio, entende áudio e anota cada pedido em um painel.',
+    kind: ['automacao', 'sistema'],
+    year: '2026',
+    url: 'https://www.secretarianozap.com.br/',
+    shots: [
+      d('secretaria', 1, 'Página inicial da Secretária no Zap com uma conversa de exemplo'),
+      m('secretaria', 1, 'Secretária no Zap no celular'),
+      d('secretaria', 2, 'Profissionais que usam a Secretária no Zap'),
+      m('secretaria', 2, 'Conversa de exemplo com a secretária no celular'),
+      d('secretaria', 3, 'Mensagens soltas transformadas em um pedido anotado'),
+    ],
+  },
+  {
+    id: 'vaidemoto',
+    name: 'Vai de Moto BQ',
+    descriptor: 'App de moto táxi em Barbacena',
+    summary:
+      'O passageiro vê o preço, pede e acompanha a moto pelo mapa; o motorista recebe a corrida no app Android.',
+    kind: ['app', 'sistema'],
+    year: '2026',
+    url: 'https://www.vaidemotobq.com.br/',
+    shots: [
+      d('vaidemoto', 1, 'Página inicial do Vai de Moto'),
+      m('vaidemoto', 1, 'Vai de Moto no celular'),
+      d('vaidemoto', 2, 'Passo a passo de uma corrida no mapa'),
+      m('vaidemoto', 2, 'Pedido de corrida no celular'),
+      d('vaidemoto', 3, 'Estimativa de preço entre dois pontos de Barbacena'),
+    ],
+  },
+  {
     id: 'caimento',
     name: 'Caimento',
     descriptor: 'Provador virtual para lojas de roupas',
@@ -96,6 +130,23 @@ export const work: Work[] = [
       d('logicjigsaw', 3, 'Telas do jogo Logic Jigsaw'),
       m('logicjigsaw', 2, 'Como jogar o Logic Jigsaw'),
       d('logicjigsaw', 2, 'Passo a passo de como jogar o Logic Jigsaw'),
+    ],
+  },
+  {
+    id: 'rodada',
+    name: 'Rodada NBA',
+    descriptor: 'Resumo diário da NBA',
+    summary:
+      'Jogos, estatísticas e classificação da NBA em português, com um resumo da rodada para ler ou ouvir. O acesso é por senha.',
+    kind: ['sistema', 'automacao'],
+    year: '2026',
+    url: 'https://estatisticas-de-esportes.vercel.app/',
+    shots: [
+      d('rodada', 1, 'Resumo de uma rodada com os destaques da noite'),
+      m('rodada', 1, 'Resumo da rodada no celular'),
+      d('rodada', 2, 'Classificação das conferências Leste e Oeste'),
+      m('rodada', 2, 'Classificação no celular'),
+      d('rodada', 3, 'Placar e líderes de um jogo'),
     ],
   },
   {
@@ -184,6 +235,7 @@ export const work: Work[] = [
 
 /** Outros projetos publicados, em lista curta. */
 export const moreWork = [
+  { name: 'Desafio 365', line: 'Guia para ler a Bíblia católica em um ano', url: 'https://desafio-ler-biblia-365.vercel.app/' },
   { name: 'DiziPay', line: 'Dízimo online para igrejas', url: 'https://www.dizipay.com.br/' },
   { name: 'Live Games TikTok', line: 'Jogos automatizados para lives', url: 'https://livegamestiktok.com.br/' },
   { name: 'Recurser Pay', line: 'Cobranças recorrentes', url: 'https://recurser-pay.vercel.app/' },
@@ -193,4 +245,6 @@ export const moreWork = [
   { name: 'Fantasy Bet', line: 'Apostas fictícias e ligas entre amigos', url: 'https://fantasy-bet-theta.vercel.app/' },
   { name: 'Lembretes por WhatsApp', line: 'Lembretes de eventos enviados no WhatsApp', url: 'https://github.com/LucasMtss/Lembretes_por_whatsapp' },
   { name: 'Playlists com IA', line: 'Playlists do Spotify criadas por IA', url: 'https://spotify-ai-playlist-generator-delta.vercel.app/' },
+  { name: 'Pantheon Card Wars', line: 'Batalhas de cartas com deuses mitológicos', url: 'https://pantheon-card-wars.vercel.app/' },
+  { name: 'Guia de Profissionais', line: 'Profissionais e serviços de Barbacena', url: 'https://profissionais-barbacena.vercel.app/' },
 ]

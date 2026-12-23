@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { services, type ServiceId } from '../data/site'
 import { moreWork, work, type Work as WorkItem } from '../data/work'
 import { Reveal } from './Reveal'
@@ -32,6 +33,12 @@ export function Work() {
               <p className="mt-3 max-w-[40ch] text-[1.0625rem] leading-[1.5] text-soft lg:max-w-none">
                 Todos no ar. Clique para visitar.
               </p>
+              <Link
+                to="/produtos"
+                className="mt-3 inline-block py-1 text-[1.0625rem] text-bronze underline decoration-1 underline-offset-[6px] transition-colors duration-200 hover:text-paper"
+              >
+                Ver meus produtos
+              </Link>
             </Reveal>
             <Reveal delay={0.08}>
               <ul

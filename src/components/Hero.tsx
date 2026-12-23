@@ -13,9 +13,9 @@ const ease = [0.22, 1, 0.36, 1] as const
 
 /** Real screens from the work, hung on the wall of the dim room. */
 const wall = [
-  ['zupy-d1', 'logicjigsaw-m1', 'pachelli-d1', 'chamagarcom-d1'],
+  ['vaidemoto-d1', 'logicjigsaw-m1', 'pachelli-d1', 'zupy-d1'],
   ['conthabilidade-m1', 'artesano-d1', 'zupy-m1', 'logicjigsaw-d3'],
-  ['chamagarcom-m1', 'conthabilidade-d2', 'artesano-m1', 'zupy-d2'],
+  ['chamagarcom-m1', 'conthabilidade-d2', 'artesano-m1', 'secretaria-d1'],
   ['logicjigsaw-d1', 'pachelli-m1', 'marcahora-d1', 'artesano-d3'],
 ]
 

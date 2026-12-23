@@ -17,7 +17,10 @@ export function Navbar() {
   const reduced = useReducedMotion()
   const location = useLocation()
   const isHome = location.pathname === '/'
-  const blogActive = location.pathname.startsWith('/blog')
+  const pages = [
+    { to: '/produtos', label: 'Produtos' },
+    { to: '/blog', label: 'Blog' },
+  ]
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -66,14 +69,20 @@ export function Navbar() {
               </a>
             </li>
           ))}
-          <li>
-            <Link
-              to="/blog"
-              className={`${linkClass} ${blogActive ? 'text-bronze' : ''}`}
-            >
-              Blog
-            </Link>
-          </li>
+          {pages.map((p) => {
+            const active = location.pathname.startsWith(p.to)
+            return (
+              <li key={p.to}>
+                <Link
+                  to={p.to}
+                  aria-current={active ? 'page' : undefined}
+                  className={`${linkClass} ${active ? 'text-bronze!' : ''}`}
+                >
+                  {p.label}
+                </Link>
+              </li>
+            )
+          })}
         </ul>
 
         <a
@@ -124,14 +133,17 @@ export function Navbar() {
                   </a>
                 </motion.li>
               ))}
-              <li>
-                <Link
-                  to="/blog"
-                  className="block py-3 font-serif text-[2.5rem] font-light leading-tight tracking-[-0.03em] text-fg active:text-bronze"
-                >
-                  Blog
-                </Link>
-              </li>
+              {pages.map((p) => (
+                <li key={p.to}>
+                  <Link
+                    to={p.to}
+                    onClick={() => setOpen(false)}
+                    className="block py-3 font-serif text-[2.5rem] font-light leading-tight tracking-[-0.03em] text-fg active:text-bronze"
+                  >
+                    {p.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
             <a
               href={waLink('Olá, Lucas! Vim pelo seu portfólio e quero um orçamento.')}

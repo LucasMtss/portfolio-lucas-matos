@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { MainLayout } from './layouts/MainLayout'
 import { AdminRoute } from './components/AdminRoute'
 import { HomePage } from './pages/HomePage'
+import { ProductsPage } from './pages/ProductsPage'
 import { BlogPage } from './pages/BlogPage'
 import { BlogPostPage } from './pages/BlogPostPage'
 import { AdminLoginRoute } from './pages/admin/AdminLoginRoute'
@@ -14,6 +15,7 @@ export default function App() {
       <Routes>
         <Route element={<MainLayout />}>
           <Route index element={<HomePage />} />
+          <Route path="produtos" element={<ProductsPage />} />
           <Route path="blog" element={<BlogPage />} />
           <Route path="blog/:slug" element={<BlogPostPage />} />
         </Route>
